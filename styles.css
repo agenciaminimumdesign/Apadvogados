@@ -1,0 +1,143 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(assets/montserrat-semibold.woff) format('woff');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url(assets/montserrat-regular.woff) format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --bg: #292929;
+  --paper: #f6f5f2;
+  background: var(--bg);
+  color: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  color: var(--paper);
+  background: var(--bg);
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 480px);
+  width: min(100%, clamp(420px, 56.25dvh, 600px));
+  overflow: hidden;
+}
+.in {
+  position: relative;
+  isolation: isolate;
+  margin: auto 0;
+  padding: 8cqw 0;
+}
+.wm {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  top: -18.5cqw;
+  width: 100%;
+  aspect-ratio: 380.591 / 680.131;
+  background: url(assets/marca-dagua.svg) top center / 100% auto no-repeat;
+}
+h1, h2, p { margin: 0; }
+.logo {
+  display: block;
+  width: 48.03cqw;
+  height: auto;
+  margin: 0 auto;
+}
+section { margin-top: 5.25cqw; }
+section + section { margin-top: 5.95cqw; }
+h2 {
+  text-transform: uppercase;
+  font-size: max(4.2cqw, .875rem);
+  line-height: 1.22;
+  font-weight: 600;
+  text-wrap: balance;
+  padding: 0 2cqw;
+}
+.oab {
+  margin-top: .85cqw;
+  font-weight: 400;
+  font-size: max(2.85cqw, .75rem);
+  line-height: 1.22;
+  letter-spacing: .125em;
+  text-indent: .125em;
+  color: #d6d5d2;
+}
+.btns {
+  display: flex;
+  flex-direction: column;
+  width: 77.65cqw;
+  margin: 3.65cqw auto 0;
+  gap: max(2.13cqw, 8px);
+}
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: max(11.25cqw, 46px);
+  padding-block: 1cqw;
+  border-radius: 99cqw;
+  box-shadow: inset 0 0 0 .15cqw #231f20;
+  background: var(--paper);
+  color: var(--bg);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: max(5.19cqw, 1rem);
+  line-height: 1.2;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color .16s ease, transform .16s ease;
+}
+.btn img {
+  position: absolute;
+  top: 50%;
+  left: 8.12cqw;
+  transform: translate(-50%, -50%);
+  width: max(5.39cqw, 20px);
+  height: auto;
+  pointer-events: none;
+}
+.email img { width: max(4.85cqw, 18px); }
+.btn:focus-visible { outline: max(2px, .54cqw) solid var(--paper); outline-offset: .68cqw; }
+@media (hover: hover) {
+  .btn:hover { background: #e5e4e0; transform: translateY(-.25cqw); }
+}
+.btn:active { transform: scale(.985); background: #d7d6d2; }
+@container (max-width: 340px) {
+  h2 { letter-spacing: -.01em; }
+  .btn { letter-spacing: .16em; text-indent: .16em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover, .btn:active { transition: none; transform: none; }
+}
+@media (min-width: 480px) {
+  .wm {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  }
+}
